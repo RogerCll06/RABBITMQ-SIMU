@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: cuenta-ms
+
+  datasource:
+    url: jdbc:mysql://localhost:3307/banco_db
+    username: root
+    password: mysql
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    database-platform: org.hibernate.dialect.MySQL8Dialect
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+    virtual-host: /
+
+rabbitmq:
+  exchange:
+    name: banco.exchange
+    type: topic
+  queue:
+    notificacion:
+      name: notificacion.queue
+      durable: true
+  routing:
+    key: notificacion.key
+
+server:
+  port: 8083
+
+logging:
+  level:
+    com.Cuenta: DEBUG
+    org.springframework.amqp: DEBUG

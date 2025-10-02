@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: cajero-ms
+  main:
+    allow-bean-definition-overriding: true
+server:
+  port: 8082
+
+# RabbitMQ
+rabbitmq:
+  host: localhost
+  port: 5672
+  username: guest
+  password: guest
+  exchange:
+    name: banco.exchange
+  queue:
+    name: notificacion.queue
+    durable: true
+  routing:
+    key: notificacion.key
+
+
+# Logging
+logging:
+  level:
+    com.cajero: DEBUG
+    org.springframework.amqp: DEBUG
+

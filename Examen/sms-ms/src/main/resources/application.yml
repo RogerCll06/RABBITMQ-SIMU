@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: sms-ms
+
+rabbitmq:
+  host: localhost
+  port: 5672
+  username: guest
+  password: guest
+  virtual-host: /
+
+  exchange:
+    name: banco.exchange
+    type: topic
+
+  queue:
+    notificacion:
+      name: notificacion.queue
+      durable: true
+
+  routing:
+    key: notificacion.key
+
+server:
+  port: 8097
+
+logging:
+  level:
+    com.sms: DEBUG
+    org.springframework.amqp: DEBUG
+
